@@ -30,6 +30,11 @@ export async function getCareerInsights(snapshot) {
   return data;
 }
 
+export async function askGithubAssistant(question, snapshot, history = []) {
+  const { data } = await api.post('/api/chat', { question, snapshot, history });
+  return data;
+}
+
 export async function logout() {
   const { data } = await api.post('/auth/logout');
   return data;

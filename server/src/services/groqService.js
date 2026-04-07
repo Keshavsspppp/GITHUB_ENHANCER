@@ -225,3 +225,38 @@ ${JSON.stringify(compactData, null, 2)}`;
 
   return extractJson(content);
 }
+
+export async function answerGithubQuestionWithGroq(data, question, history = []) {
+  const compactData = toCompactSnapshot(data);
+  const trimmedHistory = Array.isArray(history)
+    ? history
+        .slice(-6)
+        .map((entry) => ({
+          role: entry?.role === 'assistant' ? 'assistant' : 'user',
+          content: limitText(entry?.content || '', 700),
+        }))
+        .filter((entry) => entry.content)
+    : [];
+
+  const prompt = `You are a GitHub profile assistant. Answer the user's question using the provided GitHub snapshot.
+Rules:
+- Be concise, actionable, and specific.
+- If the data is missing, explicitly say what is missing.
+- Include at most 6 bullet points.
+- Prefer practical next steps over generic advice.
+
+Question:
+${question}
+
+Recent chat history:
+${JSON.stringify(trimmedHistory, null, 2)}
+
+GitHub snapshot:
+${JSON.stringify(compactData, null, 2)}`;
+
+  return createStructuredCompletion({
+    system:
+      'You are DevInsight Copilot, a helpful GitHub mentor. Return plain markdown text only. No JSON wrappers.',
+    prompt,
+  });
+}

@@ -18,8 +18,8 @@ export default {
         accent3: '#16a34a',
       },
       fontFamily: {
-        display: ['"Space Grotesk"', 'ui-sans-serif', 'system-ui'],
-        body: ['"Inter"', 'ui-sans-serif', 'system-ui'],
+        display: ['"Sora"', 'ui-sans-serif', 'system-ui'],
+        body: ['"Manrope"', 'ui-sans-serif', 'system-ui'],
       },
       backgroundImage: {
         'aurora-grid':

@@ -9,12 +9,13 @@ const titles = {
   '/readme': 'README Generator',
   '/career': 'Career Analyzer',
   '/recruiter': 'Recruiter Mode',
+  '/assistant': 'GitHub Assistant',
 };
 
-export default function Navbar() {
+export default function Navbar({ onMenuToggle }) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const { currentUser, authenticated, loading, submitting, loadDashboardData, handleLogout, error } = useAppState();
+  const { currentUser, authenticated, loading, submitting, loadDashboardData, handleLogout, error, lastLoadedAt } = useAppState();
 
   const title = titles[pathname] || 'DevInsight';
 
@@ -32,7 +33,7 @@ export default function Navbar() {
     <header className="sticky top-0 z-20 border-b border-blue-100 bg-white/80 backdrop-blur-lg">
       <div className="flex items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-3">
-          <button className="button-secondary lg:hidden" type="button" aria-label="Open navigation">
+          <button className="button-secondary lg:hidden" type="button" aria-label="Open navigation" onClick={onMenuToggle}>
             <Menu size={18} />
           </button>
           <div>
@@ -44,6 +45,7 @@ export default function Navbar() {
         </div>
 
         <div className="flex items-center gap-3">
+          {lastLoadedAt ? <span className="hidden rounded-full border border-blue-200 bg-blue-50/60 px-3 py-1 text-xs font-medium text-slate-700 md:inline">Updated {new Date(lastLoadedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span> : null}
           <button className="button-secondary hidden sm:inline-flex" onClick={loadDashboardData} disabled={loading || submitting} type="button">
             <RefreshCcw size={16} className={loading || submitting ? 'animate-spin' : ''} />
             Refresh

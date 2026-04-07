@@ -12,7 +12,7 @@ import { loginUrl } from '../api/devinsight';
 import { formatNumber } from '../utils/formatters';
 
 export default function DashboardPage() {
-  const { snapshot, analysis, loading, authenticated, refreshAnalysis, currentUser, repos, submitting } = useAppState();
+  const { snapshot, analysis, loading, authenticated, refreshAnalysis, currentUser, repos, submitting, error } = useAppState();
 
   if (loading) {
     return <LoadingState />;
@@ -34,6 +34,12 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-6 fade-in">
+      {error ? (
+        <div className="surface-panel border-rose-200/70 bg-rose-50/70 px-4 py-3 text-sm font-medium text-rose-700">
+          {error}
+        </div>
+      ) : null}
+
       <SectionHeading
         eyebrow="Overview"
         title={currentUser?.name || currentUser?.login || 'GitHub profile'}
